@@ -4,6 +4,7 @@
 
 ### Internal
 
+* ⬆ Bump typer from 0.27.3 to 0.29.2. PR [#525](https://github.com/fastapi/fastapi-cli/pull/525) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump fastapi-cloud-cli from 0.26.0 to 0.28.0. PR [#524](https://github.com/fastapi/fastapi-cli/pull/524) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump pre-commit hooks. PR [#527](https://github.com/fastapi/fastapi-cli/pull/527) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
 * ⬆ Bump the github-actions group with 3 updates. PR [#522](https://github.com/fastapi/fastapi-cli/pull/522) by [@dependabot[bot]](https://github.com/apps/dependabot).

@@ -59,7 +59,7 @@ except ImportError:  # pragma: no cover
 
 
 try:
-    from fastapi_new.cli import (  # type: ignore[import-not-found]  # ty: ignore[unresolved-import]
+    from fastapi_new.cli import (  # type: ignore[import-not-found]  # ty: ignore[import-not-found]
         app as fastapi_new_cli,
     )
 

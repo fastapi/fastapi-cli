@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pytest
 import uvicorn
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from typer.testing import CliRunner
 from uvicorn.importer import import_from_string
 

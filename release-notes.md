@@ -4,6 +4,7 @@
 
 ### Internal
 
+* 🔧 Publish coverage reports with Artifact Viewer. PR [#528](https://github.com/fastapi/fastapi-cli/pull/528) by [@tiangolo](https://github.com/tiangolo).
 * ⬆ Bump fastapi-new from 0.0.7 to 0.0.10. PR [#526](https://github.com/fastapi/fastapi-cli/pull/526) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump typer from 0.27.3 to 0.29.2. PR [#525](https://github.com/fastapi/fastapi-cli/pull/525) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * ⬆ Bump fastapi-cloud-cli from 0.26.0 to 0.28.0. PR [#524](https://github.com/fastapi/fastapi-cli/pull/524) by [@dependabot[bot]](https://github.com/apps/dependabot).

@@ -4,6 +4,7 @@
 
 ### Internal
 
+* 🔨 Get rid of `pull_request_target` trigger in GH workflows. PR [#529](https://github.com/fastapi/fastapi-cli/pull/529) by [@YuriiMotov](https://github.com/YuriiMotov).
 * ⬆ Bump the python-packages group across 1 directory with 7 updates. PR [#523](https://github.com/fastapi/fastapi-cli/pull/523) by [@dependabot[bot]](https://github.com/apps/dependabot).
 * 🔧 Publish coverage reports with Artifact Viewer. PR [#528](https://github.com/fastapi/fastapi-cli/pull/528) by [@tiangolo](https://github.com/tiangolo).
 * ⬆ Bump fastapi-new from 0.0.7 to 0.0.10. PR [#526](https://github.com/fastapi/fastapi-cli/pull/526) by [@dependabot[bot]](https://github.com/apps/dependabot).

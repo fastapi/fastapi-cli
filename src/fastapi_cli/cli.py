@@ -141,6 +141,7 @@ def _run(
     entrypoint: str | None = None,
     proxy_headers: bool = False,
     forwarded_allow_ips: str | None = None,
+    timeout_keep_alive: int | None = None,
     public_url: str | None = None,
     verbose: bool = False,
 ) -> None:
@@ -277,9 +278,11 @@ def _run(
         toolkit.print("Logs:", bullet=False)
         toolkit.print_line()
 
-        extra_uvicorn_kwargs: dict[str, Any] = (
-            {"log_config": get_uvicorn_log_config()} if should_use_rich_logs() else {}
-        )
+        extra_uvicorn_kwargs: dict[str, Any] = {}
+        if should_use_rich_logs():
+            extra_uvicorn_kwargs["log_config"] = get_uvicorn_log_config()
+        if timeout_keep_alive is not None:
+            extra_uvicorn_kwargs["timeout_keep_alive"] = timeout_keep_alive
 
         uvicorn.run(
             app=import_string,
@@ -365,6 +368,14 @@ def dev(
             help="Comma separated list of IP Addresses to trust with proxy headers. The literal '*' means trust everything."
         ),
     ] = None,
+    timeout_keep_alive: Annotated[
+        int | None,
+        typer.Option(
+            min=0,
+            help="How long to keep an idle HTTP connection open between requests, in seconds.",
+            envvar="FASTAPI_TIMEOUT_KEEP_ALIVE",
+        ),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -413,6 +424,7 @@ def dev(
         command="dev",
         proxy_headers=proxy_headers,
         forwarded_allow_ips=forwarded_allow_ips,
+        timeout_keep_alive=timeout_keep_alive,
         public_url=os.getenv("FASTAPI_PUBLIC_URL"),
         verbose=verbose,
     )
@@ -484,6 +496,14 @@ def run(
             help="Comma separated list of IP Addresses to trust with proxy headers. The literal '*' means trust everything."
         ),
     ] = None,
+    timeout_keep_alive: Annotated[
+        int | None,
+        typer.Option(
+            min=0,
+            help="How long to keep an idle HTTP connection open between requests, in seconds.",
+            envvar="FASTAPI_TIMEOUT_KEEP_ALIVE",
+        ),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -530,6 +550,7 @@ def run(
         command="run",
         proxy_headers=proxy_headers,
         forwarded_allow_ips=forwarded_allow_ips,
+        timeout_keep_alive=timeout_keep_alive,
         public_url=os.getenv("FASTAPI_PUBLIC_URL"),
         verbose=verbose,
     )

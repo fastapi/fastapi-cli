@@ -23,6 +23,7 @@ assets_path = Path(__file__).parent / "assets"
 @pytest.fixture(autouse=True)
 def isolate_cli_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("FASTAPI_ENV", raising=False)
+    monkeypatch.delenv("FASTAPI_TIMEOUT_KEEP_ALIVE", raising=False)
     monkeypatch.setattr("fastapi_cli.cli.should_use_rich_logs", lambda: True)
 
 
@@ -186,6 +187,8 @@ def test_dev_args() -> None:
                     "--app",
                     "api",
                     "--no-proxy-headers",
+                    "--timeout-keep-alive",
+                    "0",
                 ],
             )
             assert result.exit_code == 0, result.output
@@ -201,6 +204,7 @@ def test_dev_args() -> None:
                 "root_path": "/api",
                 "proxy_headers": False,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 0,
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in development mode" in result.output
@@ -215,7 +219,9 @@ def test_dev_env_vars() -> None:
     with changing_dir(assets_path):
         with patch.object(uvicorn, "run") as mock_run:
             result = runner.invoke(
-                app, ["dev", "single_file_app.py"], env={"PORT": "8111"}
+                app,
+                ["dev", "single_file_app.py"],
+                env={"PORT": "8111", "FASTAPI_TIMEOUT_KEEP_ALIVE": "0"},
             )
             assert result.exit_code == 0, result.output
             assert mock_run.called
@@ -230,6 +236,7 @@ def test_dev_env_vars() -> None:
                 "root_path": "",
                 "proxy_headers": True,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 0,
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in development mode" in result.output
@@ -248,8 +255,10 @@ def test_dev_env_vars_and_args() -> None:
                     "single_file_app.py",
                     "--port",
                     "8080",
+                    "--timeout-keep-alive",
+                    "0",
                 ],
-                env={"PORT": "8111"},
+                env={"PORT": "8111", "FASTAPI_TIMEOUT_KEEP_ALIVE": "100"},
             )
             assert result.exit_code == 0, result.output
             assert mock_run.called
@@ -264,6 +273,7 @@ def test_dev_env_vars_and_args() -> None:
                 "root_path": "",
                 "proxy_headers": True,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 0,
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in development mode" in result.output
@@ -419,6 +429,8 @@ def test_run_args() -> None:
                     "--app",
                     "api",
                     "--no-proxy-headers",
+                    "--timeout-keep-alive",
+                    "100",
                 ],
             )
             assert result.exit_code == 0, result.output
@@ -434,6 +446,7 @@ def test_run_args() -> None:
                 "root_path": "/api",
                 "proxy_headers": False,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 100,
                 "log_config": get_uvicorn_log_config(),
             }
 
@@ -443,11 +456,30 @@ def test_run_args() -> None:
         assert "Documentation at http://192.168.0.2:8080/docs" in result.output
 
 
+@pytest.mark.parametrize("command", ["dev", "run"])
+@pytest.mark.parametrize(
+    ("args", "env"),
+    [
+        (["--timeout-keep-alive", "-1"], {}),
+        ([], {"FASTAPI_TIMEOUT_KEEP_ALIVE": "-1"}),
+        ([], {"FASTAPI_TIMEOUT_KEEP_ALIVE": "invalid"}),
+    ],
+)
+def test_invalid_timeout_keep_alive(
+    command: str, args: list[str], env: dict[str, str]
+) -> None:
+    result = runner.invoke(app, [command, *args], env=env)
+    assert result.exit_code == 2, result.output
+    assert "Invalid value for '--timeout-keep-alive'" in result.output
+
+
 def test_run_env_vars() -> None:
     with changing_dir(assets_path):
         with patch.object(uvicorn, "run") as mock_run:
             result = runner.invoke(
-                app, ["run", "single_file_app.py"], env={"PORT": "8111"}
+                app,
+                ["run", "single_file_app.py"],
+                env={"PORT": "8111", "FASTAPI_TIMEOUT_KEEP_ALIVE": "100"},
             )
             assert result.exit_code == 0, result.output
             assert mock_run.called
@@ -462,6 +494,7 @@ def test_run_env_vars() -> None:
                 "root_path": "",
                 "proxy_headers": True,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 100,
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in production mode" in result.output
@@ -480,8 +513,10 @@ def test_run_env_vars_and_args() -> None:
                     "single_file_app.py",
                     "--port",
                     "8080",
+                    "--timeout-keep-alive",
+                    "0",
                 ],
-                env={"PORT": "8111"},
+                env={"PORT": "8111", "FASTAPI_TIMEOUT_KEEP_ALIVE": "100"},
             )
             assert result.exit_code == 0, result.output
             assert mock_run.called
@@ -496,6 +531,7 @@ def test_run_env_vars_and_args() -> None:
                 "root_path": "",
                 "proxy_headers": True,
                 "forwarded_allow_ips": None,
+                "timeout_keep_alive": 0,
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in production mode" in result.output

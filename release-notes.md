@@ -2,6 +2,8 @@
 
 ## Latest Changes
 
+## 0.0.35 (2026-12-21)
+
 ### Features
 
 * ✨ Add `--timeout-keep-alive` and `FASTAPI_TIMEOUT_KEEP_ALIVE`. PR [#530](https://github.com/fastapi/fastapi-cli/pull/530) by [@tiangolo](https://github.com/tiangolo).

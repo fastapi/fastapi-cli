@@ -22,7 +22,7 @@ Run and manage FastAPI apps from the command line with FastAPI CLI. 🚀
 
 **FastAPI CLI** is a command line program `fastapi` that you can use to serve your FastAPI app, manage your FastAPI project, and more.
 
-When you install FastAPI (e.g. with `pip install "fastapi[standard]"`), it includes a package called `fastapi-cli`, this package provides the `fastapi` command in the terminal.
+When you install FastAPI (e.g. with `pip install "fastapi[standard]"`), it includes a package called `fastapi-cli`. The `fastapi` command is the console script of the `fastapi` package (`fastapi = fastapi.cli:main`), which uses `fastapi-cli`; installing `fastapi-cli` alone does not add a console script.
 
 To run your FastAPI app for development, you can use the `fastapi dev` command:
 

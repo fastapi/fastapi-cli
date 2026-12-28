@@ -2,6 +2,10 @@
 
 ## Latest Changes
 
+### Internal
+
+* 🔒 Generate attestations for PyPI releases. PR [#533](https://github.com/fastapi/fastapi-cli/pull/533) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.0.35 (2026-12-21)
 
 ### Features

@@ -1,7 +1,7 @@
 import logging
 import os
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import typer
 from pydantic import ValidationError
@@ -25,6 +25,15 @@ from .utils.cli import (
     get_uvicorn_log_config,
     should_use_rich_logs,
 )
+
+LogLevel = Literal[
+    "critical",
+    "error",
+    "warning",
+    "info",
+    "debug",
+    "trace",
+]
 
 app = typer.Typer(
     rich_markup_mode="rich", context_settings={"help_option_names": ["-h", "--help"]}
@@ -142,6 +151,7 @@ def _run(
     proxy_headers: bool = False,
     forwarded_allow_ips: str | None = None,
     timeout_keep_alive: int | None = None,
+    log_level: LogLevel | None = None,
     public_url: str | None = None,
     verbose: bool = False,
 ) -> None:
@@ -283,7 +293,8 @@ def _run(
             extra_uvicorn_kwargs["log_config"] = get_uvicorn_log_config()
         if timeout_keep_alive is not None:
             extra_uvicorn_kwargs["timeout_keep_alive"] = timeout_keep_alive
-
+        if log_level is not None:
+            extra_uvicorn_kwargs["log_level"] = log_level
         uvicorn.run(
             app=import_string,
             host=host,
@@ -376,6 +387,10 @@ def dev(
             envvar="FASTAPI_TIMEOUT_KEEP_ALIVE",
         ),
     ] = None,
+    log_level: Annotated[
+        LogLevel | None,
+        typer.Option(help="Set the Uvicorn log level."),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -425,6 +440,7 @@ def dev(
         proxy_headers=proxy_headers,
         forwarded_allow_ips=forwarded_allow_ips,
         timeout_keep_alive=timeout_keep_alive,
+        log_level=log_level,
         public_url=os.getenv("FASTAPI_PUBLIC_URL"),
         verbose=verbose,
     )
@@ -504,6 +520,10 @@ def run(
             envvar="FASTAPI_TIMEOUT_KEEP_ALIVE",
         ),
     ] = None,
+    log_level: Annotated[
+        LogLevel | None,
+        typer.Option(help="Set the Uvicorn log level."),
+    ] = None,
     verbose: Annotated[
         bool,
         typer.Option(
@@ -551,6 +571,7 @@ def run(
         proxy_headers=proxy_headers,
         forwarded_allow_ips=forwarded_allow_ips,
         timeout_keep_alive=timeout_keep_alive,
+        log_level=log_level,
         public_url=os.getenv("FASTAPI_PUBLIC_URL"),
         verbose=verbose,
     )

@@ -189,6 +189,8 @@ def test_dev_args() -> None:
                     "--no-proxy-headers",
                     "--timeout-keep-alive",
                     "0",
+                    "--log-level",
+                    "debug",
                 ],
             )
             assert result.exit_code == 0, result.output
@@ -205,6 +207,7 @@ def test_dev_args() -> None:
                 "proxy_headers": False,
                 "forwarded_allow_ips": None,
                 "timeout_keep_alive": 0,
+                "log_level": "debug",
                 "log_config": get_uvicorn_log_config(),
             }
         assert "Starting FastAPI in development mode" in result.output
@@ -431,6 +434,8 @@ def test_run_args() -> None:
                     "--no-proxy-headers",
                     "--timeout-keep-alive",
                     "100",
+                    "--log-level",
+                    "warning",
                 ],
             )
             assert result.exit_code == 0, result.output
@@ -447,6 +452,7 @@ def test_run_args() -> None:
                 "proxy_headers": False,
                 "forwarded_allow_ips": None,
                 "timeout_keep_alive": 100,
+                "log_level": "warning",
                 "log_config": get_uvicorn_log_config(),
             }
 
